@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude for Educators</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #18181A;
+  --ink2: #46464E;
+  --ink3: #9090A0;
+  --paper: #FAFAF8;
+  --paper2: #F2F1EC;
+  --paper3: #E8E7E0;
+  --line: rgba(0,0,0,0.08);
+  --purple: #534AB7;
+  --purple-lt: #EEEDFE;
+  --purple-md: #AFA9EC;
+  --purple-dk: #26215C;
+  --teal: #0F6E56;
+  --teal-lt: #E1F5EE;
+  --amber: #9A6200;
+  --amber-lt: #FEF3DA;
+  --red: #C0392B;
+  --red-lt: #FDECEA;
+  --green: #2D7A1F;
+  --green-lt: #EAF6E3;
+  --r: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--paper2);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  background: var(--purple-dk);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.cover-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+.cover-orb.a { width: 500px; height: 500px; top: -150px; right: -100px; }
+.cover-orb.b { width: 300px; height: 300px; bottom: -80px; left: -60px; }
+.cover-orb.c { width: 180px; height: 180px; top: 30%; left: 10%; background: rgba(255,255,255,0.02); }
+
+.cover-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple-md);
+  margin-bottom: 1.5rem;
+}
+.cover h1 {
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  max-width: 680px;
+}
+.cover h1 em { font-style: italic; color: var(--purple-md); }
+.cover-sub {
+  font-size: 17px;
+  color: var(--purple-md);
+  max-width: 460px;
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 3rem;
+}
+.cover-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.3);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: float 2.5s ease-in-out infinite;
+}
+.cover-scroll svg { opacity: 0.4; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+/* ── WRAPPER ── */
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── CHAPTER DIVIDER ── */
+.chapter {
+  padding: 5rem 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.chapter-line { flex: 1; height: 1px; background: var(--line); }
+.chapter-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+/* ── BIG STATEMENT ── */
+.statement {
+  font-size: clamp(22px, 3.5vw, 32px);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  padding: 1rem 0 2.5rem;
+}
+.statement strong { font-weight: 600; color: var(--purple); }
+.statement em { font-style: italic; color: var(--ink2); }
+
+/* ── CONTRAST CARDS ── */
+.contrast-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+.contrast-card {
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+  border: 1px solid transparent;
+}
+.contrast-card.yes { background: var(--green-lt); border-color: rgba(45,122,31,0.15); }
+.contrast-card.no { background: var(--red-lt); border-color: rgba(192,57,43,0.12); }
+.contrast-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.contrast-card.yes .contrast-tag { color: var(--green); }
+.contrast-card.no .contrast-tag { color: var(--red); }
+.contrast-dot { width: 7px; height: 7px; border-radius: 50%; }
+.contrast-card.yes .contrast-dot { background: var(--green); }
+.contrast-card.no .contrast-dot { background: var(--red); }
+.contrast-item {
+  font-size: 13.5px;
+  line-height: 1.55;
+  padding: 5px 0;
+  color: var(--ink2);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.contrast-item:last-child { border-bottom: none; }
+.contrast-item::before { flex-shrink: 0; margin-top: 3px; font-size: 11px; }
+.contrast-card.yes .contrast-item::before { content: '✓'; color: var(--green); }
+.contrast-card.no .contrast-item::before { content: '✗'; color: var(--red); }
+
+/* ── AMBER CALLOUT ── */
+.callout {
+  background: var(--amber-lt);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2.5rem;
+  font-size: 13.5px;
+  color: #5A3800;
+  line-height: 1.65;
+}
+.callout strong { color: #3A2200; }
+
+/* ── REACT FRAMEWORK VISUAL ── */
+.react-visual {
+  margin: 2rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.react-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.react-letter {
+  width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--purple);
+  background: var(--purple-lt);
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+.react-row:first-child .react-letter { border-radius: var(--r-lg) 0 0 0; }
+.react-row:last-child .react-letter { border-radius: 0 0 0 var(--r-lg); }
+.react-content {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+}
+.react-row:first-child .react-content { border-top: 1px solid var(--line); border-radius: 0 var(--r-lg) 0 0; }
+.react-row:last-child .react-content { border-radius: 0 0 var(--r-lg) 0; border-bottom: 1px solid var(--line); }
+.react-word { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); margin-bottom: 3px; }
+.react-desc { font-size: 13.5px; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
+.react-eg { font-size: 12.5px; color: var(--ink3); font-style: italic; }
+
+/* ── STEP FLOW ── */
+.step-flow { display: flex; flex-direction: column; gap: 0; margin: 1rem 0 2.5rem; }
+.step-item { display: flex; gap: 0; }
+.step-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+  flex-shrink: 0;
+}
+.step-circle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  z-index: 1;
+}
+.step-vline { flex: 1; width: 2px; background: var(--paper3); margin: 4px 0; }
+.step-item:last-child .step-vline { display: none; }
+.step-body { padding: 4px 0 2rem; }
+.step-body h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 5px; padding-top: 4px; }
+.step-body p { font-size: 13.5px; color: var(--ink2); line-height: 1.65; }
+
+/* ── PROMPT COMPARISON ── */
+.prompt-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 2rem 0 3rem; }
+.prompt-box { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
+.prompt-top {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.prompt-box.weak .prompt-top { background: var(--red-lt); }
+.prompt-box.strong .prompt-top { background: var(--green-lt); }
+.prompt-type { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+.prompt-box.weak .prompt-type { color: var(--red); }
+.prompt-box.strong .prompt-type { color: var(--green); }
+.prompt-result {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+.prompt-box.weak .prompt-result { background: rgba(192,57,43,0.1); color: var(--red); }
+.prompt-box.strong .prompt-result { background: rgba(45,122,31,0.1); color: var(--green); }
+.prompt-text {
+  padding: 14px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--paper);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.prompt-note {
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--ink3);
+  border-top: 1px solid var(--line);
+  background: var(--paper2);
+  line-height: 1.55;
+}
+
+/* ── TEMPLATE CARD ── */
+.template {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.template-head {
+  padding: 12px 18px;
+  background: var(--purple-dk);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.template-title { font-size: 12px; font-weight: 600; color: var(--purple-md); letter-spacing: 0.05em; }
+.template-badge {
+  font-size: 10px;
+  background: rgba(255,255,255,0.12);
+  color: var(--purple-md);
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+.template-body {
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.template-tip {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--purple-lt);
+  font-size: 12.5px;
+  color: var(--purple-dk);
+  line-height: 1.6;
+  display: flex;
+  gap: 8px;
+}
+.tip-mark { flex-shrink: 0; font-weight: 700; color: var(--purple); }
+
+/* ── USE CASE GRID ── */
+.uc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 1.5rem 0 3rem;
+}
+.uc-tile {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+}
+.uc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+.uc-tile h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.uc-tile p { font-size: 12.5px; color: var(--ink2); line-height: 1.6; }
+.uc-tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+.uc-tag {
+  font-size: 11px;
+  background: var(--purple-lt);
+  color: var(--purple);
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+
+/* ── SECRET SECTION ── */
+.secret-wrap {
+  background: var(--ink);
+  padding: 5rem 0;
+  margin: 4rem 0;
+}
+.secret-inner { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+.secret-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple-md);
+  margin-bottom: 1rem;
+}
+.secret-title {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+.secret-title strong { font-weight: 600; }
+.secret-lead { font-size: 15px; color: rgba(255,255,255,0.45); margin-bottom: 3rem; max-width: 520px; line-height: 1.7; }
+
+.secret-methods { display: flex; flex-direction: column; gap: 1px; }
+.secret-method {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+.secret-method:hover { background: rgba(255,255,255,0.07); }
+.sm-num-row { display: flex; align-items: flex-start; gap: 14px; }
+.sm-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--purple-md);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.sm-head { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 8px; padding-top: 3px; }
+.sm-body { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.75; }
+.sm-body code {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--purple-md);
+}
+
+/* ── CHEATSHEET STRIP ── */
+.cheat-wrap {
+  background: var(--purple);
+  padding: 4rem 0;
+}
+.cheat-inner { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+.cheat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple-md);
+  margin-bottom: 1rem;
+}
+.cheat-title { font-size: 26px; font-weight: 300; color: #fff; margin-bottom: 2.5rem; }
+.cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cheat-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+}
+.cheat-card h4 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--purple-md);
+  margin-bottom: 10px;
+}
+.cheat-item {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+.cheat-item:last-child { border-bottom: none; }
+.cheat-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--purple-md); flex-shrink: 0; margin-top: 6px; }
+
+/* ── CLOSING ── */
+.close-section {
+  padding: 5rem 0 6rem;
+  text-align: center;
+}
+.close-url {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--purple);
+  text-decoration: none;
+  border-bottom: 1px solid var(--purple-md);
+  padding-bottom: 2px;
+  margin-top: 0.5rem;
+}
+.close-url:hover { border-color: var(--purple); }
+.close-note { font-size: 12px; color: var(--ink3); margin-top: 2rem; }
+
+/* ── SECTION SPACERS ── */
+.section-block { padding: 3.5rem 0; }
+.section-block + .section-block { border-top: 1px solid var(--line); }
+
+/* ── FULL WIDTH BANDS ── */
+.band {
+  background: var(--paper);
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── PROMPT SINGLE ── */
+.prompt-single {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+.ps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper2);
+}
+.ps-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink3); }
+.ps-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 500;
+  background: var(--green-lt);
+  color: var(--green);
+}
+.ps-body {
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+.ps-tip {
+  padding: 11px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--purple);
+  background: var(--purple-lt);
+  line-height: 1.6;
+}
+
+/* ── INLINE ANNOTATION ── */
+.annotation {
+  background: var(--amber-lt);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: 1rem 1.25rem;
+  font-size: 13.5px;
+  color: #5A3800;
+  line-height: 1.65;
+  margin: 1.5rem 0;
+}
+.annotation strong { color: #3A2200; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .contrast-row, .prompt-compare, .cheat-grid { grid-template-columns: 1fr; }
+  .uc-grid { grid-template-columns: 1fr 1fr; }
+  .cover h1 { font-size: 30px; }
+  .secret-title { font-size: 26px; }
+}
+@media (max-width: 420px) {
+  .uc-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════ COVER ════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-orb a"></div>
+  <div class="cover-orb b"></div>
+  <div class="cover-orb c"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="cover-eyebrow">Educator Masterclass · 2026</div>
+    <h1>Your classroom,<br><em>amplified by AI.</em></h1>
+    <p class="cover-sub">A visual guide to using Claude — from your first prompt to your best lesson yet.</p>
+    <div class="cover-scroll">
+      <span>scroll to begin</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect x="6.5" y="2" width="3" height="6" rx="1.5" fill="white"/><line x1="8" y1="14" x2="8" y2="22" stroke="white" stroke-width="2" stroke-linecap="round"/><polyline points="4,18 8,22 12,18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PART 1: WHAT IS CLAUDE ════════════════════════════════ -->
+<div class="wrap">
+  <div class="chapter">
+    <div class="chapter-line"></div>
+    <div class="chapter-label">Before you begin</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <p class="statement">Claude is a powerful <strong>thinking and writing partner</strong> — not a search engine, not a magic answer machine. Knowing the difference <em>changes everything.</em></p>
+</div>
+
+<div class="wrap">
+  <div class="contrast-row">
+    <div class="contrast-card yes">
+      <div class="contrast-tag"><div class="contrast-dot"></div>Claude excels at</div>
+      <div class="contrast-item">Generating lesson plans, worksheets, rubrics from scratch</div>
+      <div class="contrast-item">Adapting tone and reading level to any audience</div>
+      <div class="contrast-item">Explaining hard concepts with analogies</div>
+      <div class="contrast-item">Drafting parent letters and feedback comments</div>
+      <div class="contrast-item">Differentiating one task into three ability levels</div>
+      <div class="contrast-item">Translating content for ELL students</div>
+    </div>
+    <div class="contrast-card no">
+      <div class="contrast-tag"><div class="contrast-dot"></div>Claude cannot</div>
+      <div class="contrast-item">Browse the internet (unless web search is on)</div>
+      <div class="contrast-item">Replace your professional judgment — ever</div>
+      <div class="contrast-item">Guarantee 100% factual accuracy on every claim</div>
+      <div class="contrast-item">Access your files, student data, or school systems</div>
+      <div class="contrast-item">Detect AI-generated student writing</div>
+      <div class="contrast-item">Know your school's specific policies or context</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Always review before you use.</strong> Claude is an exceptional first-draft partner. Verify any specific facts, dates, statistics, and curriculum references before they reach your students. Think of it the way you'd think of a very capable trainee teacher — talented, but needs your professional check.
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PART 2: HOW TO PROMPT ════════════════════════════════ -->
+<div class="band">
+  <div class="wrap">
+    <div class="chapter" style="padding-top:0;">
+      <div class="chapter-line"></div>
+      <div class="chapter-label">The art of asking</div>
+      <div class="chapter-line"></div>
+    </div>
+
+    <p class="statement">The quality of what Claude gives you is <em>almost entirely</em> determined by how you ask. Here is the system that works.</p>
+
+    <!-- REACT FRAMEWORK -->
+    <div class="react-visual">
+      <div class="react-row">
+        <div class="react-letter">R</div>
+        <div class="react-content">
+          <div class="react-word">Role</div>
+          <div class="react-desc">Tell Claude who to be</div>
+          <div class="react-eg">"Act as an experienced Class 9 Science teacher…"</div>
+        </div>
+      </div>
+      <div class="react-row">
+        <div class="react-letter">E</div>
+        <div class="react-content">
+          <div class="react-word">Exact Task</div>
+          <div class="react-desc">State precisely what you need</div>
+          <div class="react-eg">"…create a 50-minute lesson plan on photosynthesis…"</div>
+        </div>
+      </div>
+      <div class="react-row">
+        <div class="react-letter">A</div>
+        <div class="react-content">
+          <div class="react-word">Audience</div>
+          <div class="react-desc">Describe your students</div>
+          <div class="react-eg">"…for 32 students aged 14–15, mixed ability, 5 ELL learners…"</div>
+        </div>
+      </div>
+      <div class="react-row">
+        <div class="react-letter">C</div>
+        <div class="react-content">
+          <div class="react-word">Constraints</div>
+          <div class="react-desc">Add real-world limits</div>
+          <div class="react-eg">"…NCERT curriculum, no lab equipment, no devices available…"</div>
+        </div>
+      </div>
+      <div class="react-row">
+        <div class="react-letter">T</div>
+        <div class="react-content">
+          <div class="react-word">Format</div>
+          <div class="react-desc">Specify the output shape exactly</div>
+          <div class="react-eg">"…as a table: Time | Activity | Teacher action | Student action | Differentiation."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARISON -->
+    <div class="prompt-compare">
+      <div class="prompt-box weak">
+        <div class="prompt-top">
+          <span class="prompt-type">Weak prompt</span>
+          <span class="prompt-result">→ generic output</span>
+        </div>
+        <div class="prompt-text">Make a lesson plan on photosynthesis.</div>
+        <div class="prompt-note">No role, no audience, no format. Claude guesses everything — and the output reflects that.</div>
+      </div>
+      <div class="prompt-box strong">
+        <div class="prompt-top">
+          <span class="prompt-type">Strong prompt</span>
+          <span class="prompt-result">→ classroom-ready</span>
+        </div>
+        <div class="prompt-text">Act as a Class 9 Science teacher. Create a 50-minute lesson on photosynthesis for 32 students aged 14–15, mixed ability, NCERT. No lab, no devices. Table format: Time | Activity | Teacher action | Student action | Differentiation.</div>
+        <div class="prompt-note">Every REACT element is there. Claude has exactly what it needs to produce something you can use tomorrow.</div>
+      </div>
+    </div>
+
+    <!-- 6 STEPS -->
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-spine">
+          <div class="step-circle">1</div>
+          <div class="step-vline"></div>
+        </div>
+        <div class="step-body">
+          <h3>One conversation, one task</h3>
+          <p>Claude performs best with a single focused goal per conversation. Open a fresh chat for each major task — lesson plan, worksheet, parent letter — rather than mixing them.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-spine">
+          <div class="step-circle">2</div>
+          <div class="step-vline"></div>
+        </div>
+        <div class="step-body">
+          <h3>Lead with the role</h3>
+          <p>Always open with "Act as an experienced [subject] teacher for [grade]." before your request. This primes Claude with the right level of expertise before anything else.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-spine">
+          <div class="step-circle">3</div>
+          <div class="step-vline"></div>
+        </div>
+        <div class="step-body">
+          <h3>Be specific about your students</h3>
+          <p>Age group, approximate ability level, class size, any learning needs, ELL count. Claude adjusts vocabulary, complexity, and pacing to match exactly what you describe.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-spine">
+          <div class="step-circle">4</div>
+          <div class="step-vline"></div>
+        </div>
+        <div class="step-body">
+          <h3>Name your curriculum board</h3>
+          <p>NCERT, CBSE, ICSE, National Curriculum, Common Core — say it explicitly. Without this, Claude produces a generic international plan that may not match your standards or grade expectations.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-spine">
+          <div class="step-circle">5</div>
+          <div class="step-vline"></div>
+        </div>
+        <div class="step-body">
+          <h3>Demand the format you need</h3>
+          <p>Say exactly: "a 3-column table", "a multiple-choice quiz with 4 options and a separate answer key", "a 5-section plan with timings". Claude follows format instructions with precision.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-spine">
+          <div class="step-circle">6</div>
+          <div class="step-vline"></div>
+        </div>
+        <div class="step-body">
+          <h3>Refine with short follow-ups</h3>
+          <p>Claude remembers the whole conversation. After the first response, just say what to change: "Make the starter 5 minutes shorter." "Add a resources column." You never need to repeat the full context.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PART 3: LESSON PLANS ════════════════════════════════ -->
+<div class="wrap">
+  <div class="chapter">
+    <div class="chapter-line"></div>
+    <div class="chapter-label">Lesson planning</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <p class="statement">Copy. Replace the brackets. Send. That is all it takes to go from blank page to a <strong>fully structured, differentiated lesson plan.</strong></p>
+
+  <div class="template">
+    <div class="template-head">
+      <span class="template-title">LESSON PLAN — reusable template</span>
+      <span class="template-badge">Copy · fill brackets · use</span>
+    </div>
+    <div class="template-body">Act as an experienced [SUBJECT] teacher for [GRADE/AGE GROUP].
+
+Create a [LENGTH]-minute lesson plan on [TOPIC], aligned to [CURRICULUM BOARD].
+
+Class: [NUMBER] students. Learning needs: [e.g. 3 students with dyslexia, 5 ELL learners, or "mixed ability"].
+Resources available: [e.g. whiteboard only / projector / printed handouts / no devices].
+
+Format as a table with these columns:
+Time | Phase | Activity description | Teacher action | Student action | Differentiation
+
+After the table, add:
+— Learning objectives using Bloom's Taxonomy verbs
+— 3 success criteria students can self-assess against
+— A suggested homework task</div>
+    <div class="template-tip">
+      <span class="tip-mark">↑</span>
+      The Differentiation column is the most valuable part. It surfaces support strategies for all learners automatically — you don't need a separate prompt for it.
+    </div>
+  </div>
+
+  <div class="template">
+    <div class="template-head">
+      <span class="template-title">SCHEME OF WORK — multi-week unit</span>
+      <span class="template-badge">Copy · fill brackets · use</span>
+    </div>
+    <div class="template-body">Act as a curriculum designer.
+
+Create a [NUMBER]-week scheme of work for [SUBJECT], [GRADE], on [BROAD TOPIC]. Align to [CURRICULUM BOARD].
+
+For each week include:
+— Learning objectives (using Bloom's Taxonomy verbs — words like analyse, evaluate, construct — not "understand" or "know")
+— Key vocabulary (5 terms max)
+— Suggested activities (1 main, 1 formative assessment)
+— Resources needed
+
+Output as a structured table. After the table, add one summative assessment idea and three cross-curricular links.</div>
+    <div class="template-tip">
+      <span class="tip-mark">↑</span>
+      Specifying Bloom's Taxonomy verbs automatically produces measurable objectives — a quality check built into the prompt itself.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PART 4: WORKSHEETS ════════════════════════════════ -->
+<div class="band">
+  <div class="wrap">
+    <div class="chapter" style="padding-top:0;">
+      <div class="chapter-line"></div>
+      <div class="chapter-label">Worksheets & assessments</div>
+      <div class="chapter-line"></div>
+    </div>
+
+    <p class="statement">Create new materials, analyse existing ones, or <em>differentiate a single worksheet into three ability levels</em> — all in one conversation.</p>
+
+    <div class="template">
+      <div class="template-head">
+        <span class="template-title">WORKSHEET — create from scratch</span>
+        <span class="template-badge">Copy · fill brackets · use</span>
+      </div>
+      <div class="template-body">Act as a [SUBJECT] teacher for Class [GRADE], students aged [AGE].
+
+Create a worksheet on [TOPIC]. Include:
+— 5 multiple-choice questions (4 options, one correct)
+— 4 short-answer questions (2–3 sentence responses)
+— 1 higher-order thinking question requiring explanation or evaluation
+— 2 fill-in-the-blank questions testing key vocabulary
+
+Difficulty: [beginner / intermediate / advanced]
+
+At the bottom, add a section clearly labelled "ANSWER KEY — remove before printing" with all answers.
+Format for A4 printing with numbered questions and adequate writing space.</div>
+      <div class="template-tip">
+        <span class="tip-mark">↑</span>
+        The "remove before printing" label means you can select and delete the answer key section before sharing the student copy. You don't need to reformat anything.
+      </div>
+    </div>
+
+    <div class="template">
+      <div class="template-head">
+        <span class="template-title">DIFFERENTIATION — one topic, three levels</span>
+        <span class="template-badge">Copy · fill brackets · use</span>
+      </div>
+      <div class="template-body">I am going to paste a worksheet below. Create three versions of it:
+
+Version A — for students working below grade level: simpler language, sentence starters provided, fewer steps per question.
+Version B — at grade level: matches the original difficulty.
+Version C — extension: higher cognitive demand, open-ended questions, requires justification of answers.
+
+Keep the core topic and learning objective identical across all three. Label each version clearly.
+
+[PASTE YOUR WORKSHEET TEXT HERE]</div>
+    </div>
+
+    <div class="template">
+      <div class="template-head">
+        <span class="template-title">RUBRIC — for essays, projects, presentations</span>
+        <span class="template-badge">Copy · fill brackets · use</span>
+      </div>
+      <div class="template-body">Act as an assessment specialist.
+
+Create a detailed grading rubric for a [TYPE: essay / project / presentation / lab report] on [TOPIC], for Class [GRADE].
+
+Performance levels: Excellent | Proficient | Developing | Beginning
+
+Criteria to assess: [list 4–5, e.g. Content accuracy, Use of evidence, Structure, Language, Presentation]
+
+For each criterion at each level, write a 2-sentence descriptor of what the student's work actually looks like.
+Include a suggested marks range per level (out of [TOTAL MARKS]).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PART 5: MORE USE CASES ════════════════════════════════ -->
+<div class="wrap">
+  <div class="chapter">
+    <div class="chapter-line"></div>
+    <div class="chapter-label">Across your whole role</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <p class="statement">Lesson planning is just the beginning. Claude works <strong>across every part of your day</strong> as an educator.</p>
+
+  <div class="uc-grid">
+    <div class="uc-tile">
+      <span class="uc-emoji">✉️</span>
+      <h3>Parent communication</h3>
+      <p>Draft progress reports, concern letters, meeting invitations, and newsletters in any tone.</p>
+      <div class="uc-tags">
+        <span class="uc-tag">Progress report</span>
+        <span class="uc-tag">Meeting invite</span>
+        <span class="uc-tag">Newsletter</span>
+      </div>
+    </div>
+    <div class="uc-tile">
+      <span class="uc-emoji">📝</span>
+      <h3>Student feedback</h3>
+      <p>Paste student work and generate WWW/EBI comments, 2 stars and a wish, or target-setting feedback — always review before sharing.</p>
+      <div class="uc-tags">
+        <span class="uc-tag">WWW / EBI</span>
+        <span class="uc-tag">Targets</span>
+        <span class="uc-tag">2 stars</span>
+      </div>
+    </div>
+    <div class="uc-tile">
+      <span class="uc-emoji">🔣</span>
+      <h3>Maths & science</h3>
+      <p>Tiered problem sets, step-by-step worked examples, hypothesis frames, and concept explainers with real-world analogies.</p>
+      <div class="uc-tags">
+        <span class="uc-tag">Problem sets</span>
+        <span class="uc-tag">Worked examples</span>
+      </div>
+    </div>
+    <div class="uc-tile">
+      <span class="uc-emoji">📚</span>
+      <h3>Humanities & English</h3>
+      <p>Guided reading question banks, essay paragraph scaffolds, source analysis frames, and creative writing starters.</p>
+      <div class="uc-tags">
+        <span class="uc-tag">Essay frames</span>
+        <span class="uc-tag">Source analysis</span>
+      </div>
+    </div>
+    <div class="uc-tile">
+      <span class="uc-emoji">🌐</span>
+      <h3>ELL support</h3>
+      <p>Translate instructions, simplify complex texts to a lower reading level, or create vocabulary-focused versions of any material.</p>
+      <div class="uc-tags">
+        <span class="uc-tag">Simplify text</span>
+        <span class="uc-tag">Translate</span>
+      </div>
+    </div>
+    <div class="uc-tile">
+      <span class="uc-emoji">🎓</span>
+      <h3>Your own development</h3>
+      <p>CPD reflection writing, teaching philosophy statements, lesson observation self-reviews, and interview preparation.</p>
+      <div class="uc-tags">
+        <span class="uc-tag">CPD reflection</span>
+        <span class="uc-tag">Philosophy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ SECRET METHOD ════════════════════════════════ -->
+<div class="secret-wrap">
+  <div class="secret-inner">
+    <div class="secret-eyebrow">★ The part most people never discover</div>
+    <h2 class="secret-title">Five techniques that make <strong>every response better.</strong></h2>
+    <p class="secret-lead">None of these require a paid plan. They're all about prompting smarter — and they compound the more you use them.</p>
+
+    <div class="secret-methods">
+      <div class="secret-method">
+        <div class="sm-num-row">
+          <div class="sm-num">1</div>
+          <div>
+            <div class="sm-head">Set a teacher profile at the start of every session</div>
+            <div class="sm-body">Paste this once at the very beginning of a new chat, and Claude uses it for everything that follows — no repeating yourself:<br><br>
+            <code>"You are my teaching assistant. I am a [SUBJECT] teacher for Class [GRADE], curriculum: [BOARD]. Always produce classroom-ready output. For plans and worksheets, always include differentiation and an answer key unless I say otherwise. Use Bloom's Taxonomy verbs for all learning objectives."</code><br><br>
+            This single habit is the biggest quality and time improvement for regular Claude users.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="secret-method">
+        <div class="sm-num-row">
+          <div class="sm-num">2</div>
+          <div>
+            <div class="sm-head">Add "think step by step" to complex requests</div>
+            <div class="sm-body">Adding <code>Think step by step before writing your response</code> to any prompt significantly improves the internal coherence of complex outputs — especially multi-week curriculum plans, differentiated materials, and anything requiring sequencing. It costs nothing. It changes the internal reasoning process Claude uses before it starts writing.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="secret-method">
+        <div class="sm-num-row">
+          <div class="sm-num">3</div>
+          <div>
+            <div class="sm-head">Ask for the structure first — then the content</div>
+            <div class="sm-body">Instead of one big prompt asking for everything: first say <code>Show me just the blank table structure and column headers you'll use — no content yet.</code> Review it. Approve or adjust the format. Then say <code>Now fill it in for [your topic].</code> You control the shape before Claude fills it, and refining a structure is ten times faster than starting over.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="secret-method">
+        <div class="sm-num-row">
+          <div class="sm-num">4</div>
+          <div>
+            <div class="sm-head">Build a personal prompt library — your compounding time-saver</div>
+            <div class="sm-body">Every time a prompt gives you an excellent result, save it in a Notes app or Google Doc. Label it clearly: <code>Lesson plan — science, 45 min, NCERT, Class 9</code>. Over a term you build a tested library of prompts tailored to your class. Next time, open your library, copy, change the topic, send. No rewriting. No starting from scratch. Teachers who do this consistently save 2–3 hours a week.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="secret-method">
+        <div class="sm-num-row">
+          <div class="sm-num">5</div>
+          <div>
+            <div class="sm-head">Use short, surgical follow-ups — not rewrites</div>
+            <div class="sm-body">After Claude produces its first response, don't repeat your whole prompt. Just name exactly what to change:<br><br>
+            <code>Make the starter activity 5 minutes shorter.</code><br>
+            <code>Add a column for resources needed.</code><br>
+            <code>Rewrite the objectives using stronger Bloom's verbs.</code><br>
+            <code>Simplify the language — these are ELL students.</code><br><br>
+            Short, specific follow-ups consistently produce better refinements than vague ones like "make it better".</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ CHEAT SHEET ════════════════════════════════ -->
+<div class="cheat-wrap">
+  <div class="cheat-inner">
+    <div class="cheat-label">Keep this</div>
+    <div class="cheat-title">Your quick-reference card</div>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h4>Power phrases to add</h4>
+        <div class="cheat-item"><div class="cheat-dot"></div>Think step by step before answering</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Format as a table with columns: [X, Y, Z]</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Include a differentiation section</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Add an answer key at the end</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Align to [curriculum board]</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Use Bloom's Taxonomy verbs</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Show me just the structure first</div>
+      </div>
+      <div class="cheat-card">
+        <h4>Always include in your prompt</h4>
+        <div class="cheat-item"><div class="cheat-dot"></div>Subject and specific topic</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Class grade and age group</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Curriculum board name</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Time available</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Desired output format</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Any special learning needs</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Resources you have available</div>
+      </div>
+      <div class="cheat-card">
+        <h4>The REACT framework</h4>
+        <div class="cheat-item"><div class="cheat-dot"></div>R — Role: "Act as a [subject] teacher"</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>E — Exact task: "Create a lesson plan on…"</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>A — Audience: "for Class 9, 32 students…"</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>C — Constraints: "45 mins, no lab, NCERT…"</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>T — Format: "as a table with timings"</div>
+      </div>
+      <div class="cheat-card">
+        <h4>The 5 secret techniques</h4>
+        <div class="cheat-item"><div class="cheat-dot"></div>Paste your teacher profile at the start</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>"Think step by step" for complex tasks</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Ask for structure first, content second</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Save winning prompts in a library</div>
+        <div class="cheat-item"><div class="cheat-dot"></div>Short, surgical follow-ups — not rewrites</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ CLOSE ════════════════════════════════ -->
+<div class="wrap">
+  <div class="close-section">
+    <p style="font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink3); margin-bottom:0.75rem;">Where to find Claude</p>
+    <p style="font-size:18px; font-weight:300; color:var(--ink); margin-bottom:0.25rem;">Start at</p>
+    <a href="https://claude.ai" class="close-url">claude.ai</a>
+    <p style="font-size:14px; color:var(--ink2); margin-top:1rem; line-height:1.7;">Works in any browser. Free account available. Made by <strong>Anthropic</strong>.<br>For help: <a href="https://support.claude.com" style="color:var(--purple);">support.claude.com</a></p>
+    <p class="close-note">All prompt templates in this guide are free to copy, adapt, and share with colleagues. · June 2026</p>
+  </div>
+</div>
+
+</body>
+</html>
